@@ -29,9 +29,11 @@ impl TestRepository {
                 Err(error) => panic!("Could not create test repo: {error}"),
             }
         };
-        let repository =
-            Repository::init_opts(&path, RepositoryInitOptions::new().initial_head("main"))
-                .unwrap();
+        let repository = Repository::init_opts(
+            &path,
+            RepositoryInitOptions::new().initial_head("main").unwrap(),
+        )
+        .unwrap();
         let mut config = repository.config().unwrap();
         config.set_str("user.name", "Gitedit Test").unwrap();
         config
